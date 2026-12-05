@@ -158,26 +158,18 @@ class AppView
 
     def load_binders()
         HTTP.get('/binders') do |binders|
-            @binders = binders
+            @binders = binders.sort_by { |binder| [binder['name'].length, binder['name']] }
 
             refresh
         end
     end
 
-    def new_binder()
-        name = Window.prompt('Binder name')
-
-        if name && !name.strip.empty?
-            HTTP.post('/binders', {name: name.strip}.to_json) { load_binders }
-        end
+    def new_binder(name)
+        HTTP.post('/binders', {name: name}.to_json) { load_binders }
     end
 
-    def rename_binder(binder)
-        name = Window.prompt('Binder name', binder['name'])
-
-        if name && !name.strip.empty? && name.strip != binder['name']
-            HTTP.patch("/binders/#{binder['id']}", {name: name.strip}.to_json) { load_binders }
-        end
+    def rename_binder(binder, name)
+        HTTP.patch("/binders/#{binder['id']}", {name: name}.to_json) { load_binders }
     end
 
     def disable_binder(binder)
@@ -281,7 +273,7 @@ class AppView
     end
 
     def on_keydown(event)
-        return if @modal || event.ctrlKey || event.shiftKey
+        return if @modal || event.ctrlKey || event.shiftKey || event.target.tagName == 'INPUT'
 
         case event.key
         when '+'

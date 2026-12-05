@@ -120,15 +120,13 @@ end
 get '/binders' do
     content_type 'application/json'
 
-    DB[:binders].where(disabled: 0).order(:order).all.to_json
+    DB[:binders].where(disabled: 0).all.to_json
 end
 
 post '/binders' do
     content_type 'application/json'
 
-    order = DB[:binders].max(:order).to_i + 100
-
-    id = DB[:binders].insert(payload(BINDER_FIELDS).merge(order: order))
+    id = DB[:binders].insert(payload(BINDER_FIELDS))
 
     {id: id}.to_json
 end
