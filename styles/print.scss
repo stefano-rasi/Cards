@@ -8,6 +8,10 @@
 }
 
 @media print {
+    .card {
+        color: black;
+    }
+
     .app-view {
         .top-pane {
             display: none;
