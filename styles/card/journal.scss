@@ -1,0 +1,33 @@
+.card.journal {
+    padding: 5mm;
+
+    display: inline-block;
+
+    * {
+        margin: 0;
+
+        font-size: 8pt;
+        font-family: "Source Serif 4";
+    }
+
+    h2 {
+        font-size: 12pt;
+        font-family: "Source Sans 3";
+
+        line-height: 1;
+
+        margin-bottom: 6pt;
+
+        padding-bottom: 2pt;
+
+        border-bottom-width: 1pt;
+        border-bottom-style: solid;
+        border-bottom-color: black;
+    }
+
+    p {
+        text-align: justify;
+
+        margin-bottom: 4pt;
+    }
+}
