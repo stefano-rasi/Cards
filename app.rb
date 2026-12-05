@@ -118,7 +118,7 @@ end
 get '/binders' do
     content_type 'application/json'
 
-    DB[:binders].where(disabled: 0).order(:order).all.to_json
+    DB[:binders].where(disabled: 0).all.to_json
 end
 
 post '/cards' do
