@@ -15,6 +15,8 @@ DB = Sequel.connect('sqlite://cards.db')
 
 FIELDS = ['type', 'text', 'printed', 'binder_id', 'attributes']
 
+BINDER_FIELDS = ['name', 'disabled']
+
 JAVASCRIPT = {}
 
 CARDS_HTML = {}
@@ -33,10 +35,10 @@ rescue => error
     "<div class=\"card error\"><pre>#{Rack::Utils.escape_html("#{error.class}: #{error.message}")}</pre></div>"
 end
 
-def payload
+def payload(fields = FIELDS)
     request.body.rewind
 
-    JSON.parse(request.body.read).slice(*FIELDS).compact.transform_keys(&:to_sym)
+    JSON.parse(request.body.read).slice(*fields).compact.transform_keys(&:to_sym)
 end
 
 get '/' do
@@ -119,6 +121,22 @@ get '/binders' do
     content_type 'application/json'
 
     DB[:binders].where(disabled: 0).order(:order).all.to_json
+end
+
+post '/binders' do
+    content_type 'application/json'
+
+    order = DB[:binders].max(:order).to_i + 100
+
+    id = DB[:binders].insert(payload(BINDER_FIELDS).merge(order: order))
+
+    {id: id}.to_json
+end
+
+patch '/binders/:id' do |id|
+    DB[:binders].where(id: id).update(payload(BINDER_FIELDS))
+
+    204
 end
 
 post '/cards' do

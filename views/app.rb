@@ -69,11 +69,7 @@ class AppView
             @types = types
         end
 
-        HTTP.get('/binders') do |binders|
-            @binders = binders
-
-            refresh
-        end
+        load_binders
 
         Window.addEventListener('keydown') { |event| on_keydown(Native(event)) }
         Window.addEventListener('popstate') { |event| on_popstate(Native(event).state) }
@@ -157,7 +153,41 @@ class AppView
     end
 
     def binder(id)
-        go(:binder, binder_id: id)
+        go(:binder, binder_id: id) if @state != :binder || @binder_id != id
+    end
+
+    def load_binders()
+        HTTP.get('/binders') do |binders|
+            @binders = binders
+
+            refresh
+        end
+    end
+
+    def new_binder()
+        name = Window.prompt('Binder name')
+
+        if name && !name.strip.empty?
+            HTTP.post('/binders', {name: name.strip}.to_json) { load_binders }
+        end
+    end
+
+    def rename_binder(binder)
+        name = Window.prompt('Binder name', binder['name'])
+
+        if name && !name.strip.empty? && name.strip != binder['name']
+            HTTP.patch("/binders/#{binder['id']}", {name: name.strip}.to_json) { load_binders }
+        end
+    end
+
+    def disable_binder(binder)
+        if Window.confirm("Disabilitare il binder #{binder['name']}?")
+            HTTP.patch("/binders/#{binder['id']}", {disabled: 1}.to_json) do
+                home if @binder_id == binder['id']
+
+                load_binders
+            end
+        end
     end
 
     def toggle_sidebar()
