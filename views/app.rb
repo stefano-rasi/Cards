@@ -70,7 +70,7 @@ class AppView
         end
 
         HTTP.get('/binders') do |binders|
-            @binders = binders
+            @binders = binders.sort_by { |binder| [binder['name'].length, binder['name']] }
 
             refresh
         end
