@@ -1,7 +1,7 @@
-﻿require 'lib/view/html'
-require 'lib/view/view'
+﻿require 'js'
 
-require 'js'
+require 'lib/view/html'
+require 'lib/view/view'
 
 require_relative 'icons'
 
@@ -27,6 +27,8 @@ class CardView
                     load_html_when_visible(element)
                 end
             end
+
+            fit_grid_rows(element)
 
             HTML.div 'button delete-button', title: 'delete' do
                 html Icons[:trash]
@@ -63,6 +65,14 @@ class CardView
 
     def load_html()
         @app.load_card_html(@card) { draw }
+    end
+
+    def fit_grid_rows(element)
+        observer = JS.new($$[:ResizeObserver]) do
+            element.style.gridRowEnd = "span #{(element.offsetHeight + 20).ceil}"
+        end
+
+        Native(observer).observe(element)
     end
 
     def load_html_when_visible(element)
