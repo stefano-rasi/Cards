@@ -8,8 +8,8 @@ require 'sinatra'
 require_relative 'lib/card'
 
 require_relative 'lib/card/note'
-require_relative 'lib/card/journal'
 require_relative 'lib/card/recipe'
+require_relative 'lib/card/journal'
 require_relative 'lib/card/japanese'
 
 DB = Sequel.connect('sqlite://cards.db')
