@@ -14,7 +14,6 @@ require_relative 'toolbar'
 class AppView
     include View
 
-    attr_reader :zoom
     attr_reader :state
     attr_reader :cards
     attr_reader :types
@@ -41,8 +40,6 @@ class AppView
     end
 
     def initialize()
-        @zoom = 1
-
         @cards = []
         @types = []
         @binders = []
@@ -176,12 +173,6 @@ class AppView
         @cards_view.layout
     end
 
-    def zoom_by(amount)
-        @zoom += amount
-
-        @cards_view.layout
-    end
-
     def new_card()
         open_editor({'binder_id' => @binder_id})
     end
@@ -254,10 +245,6 @@ class AppView
         return if @modal || event.ctrlKey || event.shiftKey
 
         case event.key
-        when '+'
-            zoom_by(0.25)
-        when '-'
-            zoom_by(-0.25)
         when 'e'
             toggle_sidebar()
         when 'h'

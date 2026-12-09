@@ -22,7 +22,5 @@ class CardsView
 
     def layout(element = self.element)
         element.classList.toggle('cards-expand', @app.cards_expand?)
-
-        element.style.zoom = @app.zoom
     end
 end
